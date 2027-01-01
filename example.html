@@ -170,8 +170,11 @@ class T {
             }
         }
     }
-    static init() {
+    static init(messages=null) {
         if (!this._lang) {
+            if (messages && typeof(messages) === 'object' && !Array.isArray(messages)) {
+                this.messages = messages;
+            }
             const langs = Object.keys(this.messages);
             if (langs.length > 0) {
                 this._lang = langs[0];
@@ -186,6 +189,7 @@ class T {
 
 }
 T.init();
+//T.init({ar: {urKeys: 'مفاتيحي'}, en: {urKeys: 'my keys'}});
 document.body.innerHTML += `<div data-secondary="اتش تي ام ال ماركب" data-main="HTML Markup"></div>`;
 //T.lang = 'ar';
 </script>
